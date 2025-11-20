@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domain Diagnostic Report</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff5f5;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    header {
+      background: #cc0000;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .alert {
+      background: #ffe5e5;
+      border-left: 6px solid #cc0000;
+      padding: 15px;
+      margin-bottom: 20px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .countdown {
+      font-size: 24px;
+      color: #cc0000;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #cc0000;
+    }
+    .cta {
+      background: #cc0000;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 30px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  Scan Completed — Domain Diagnostic Report
+</header>
+
+<div class="container">
+
+  <div class="alert">
+    <strong>Domain Detected:</strong> <span id="domainField">Loading...</span><br><br>
+    Several structural and performance risks were detected during the scan cycle. Immediate attention is recommended.
+  </div>
+
+  <div class="countdown" id="timer">00:00</div>
+
+  <div class="section-title">Critical Findings</div>
+  <div class="alert">
+    • Endpoint inconsistency detected<br>
+    • Cache-layer instability<br>
+    • Indexation irregularities<br>
+    • Performance degradation under traffic load
+  </div>
+
+  <div class="section-title">Recommended Action</div>
+  <div class="alert">
+    A specialist review is strongly advised to stabilize the domain before additional deterioration occurs.
+  </div>
+
+  <div class="cta">
+    Request a Full Technical Review
+  </div>
+
+</div>
+
+<script>
+// Extract domain from URL
+const params = new URLSearchParams(window.location.search);
+const domain = params.get('domain');
+document.getElementById("domainField").innerText = domain ? domain : "Domain Not Detected";
+
+// Countdown timer (5 minutes example)
+let timeLeft = 300;
+const timer = document.getElementById("timer");
+setInterval(() => {
+  if (timeLeft <= 0) return;
+  timeLeft--;
+  const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+  const s = String(timeLeft % 60).padStart(2, '0');
+  timer.innerText = `${m}:${s}`;
+}, 1000);
+</script>
+
+</body>
+</html>
